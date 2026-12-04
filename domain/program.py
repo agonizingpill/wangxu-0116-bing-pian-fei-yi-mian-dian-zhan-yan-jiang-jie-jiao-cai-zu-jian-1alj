@@ -85,6 +85,9 @@ def advance(conn,body,_role):
     witness=parse.code(body["witness"],"floor witness")
     conn.execute("UPDATE stations SET state=?,revision=revision+1 WHERE station=?",(target,old["station"]))
     conn.execute("INSERT INTO station_witness VALUES(?,?,?,?)",(old["station"],target,witness,stamp))
+    if target=="cancelled":
+        from domain import props
+        props.release_station(conn,old["station"])
     return station(conn,old["station"])
 
 

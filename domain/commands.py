@@ -1,5 +1,5 @@
 """Authorize workshop and field-record commands by job role."""
-from domain import events, manuals, program, samples, variants
+from domain import events, manuals, program, props, samples, variants
 
 ALL=("admin","operator","viewer")
 DESK=("admin","operator")
@@ -11,13 +11,17 @@ OPERATIONS={
     "source-catalogue":(manuals.catalogue,DESK),
     "source-ledger":(manuals.list_sources,DESK),
     "source-coverage":(manuals.phase_coverage,DESK),
+    "prop-register":(props.register,ADMIN),
+    "prop-attach":(props.attach,DESK),
+    "prop-stock":(props.stock,ALL),
+    "pack-group":(props.issue_group,DESK),
     "presenter-enroll":(program.credential,ADMIN),
     "presenter-status":(program.suspend,ADMIN),
     "station-book":(program.book,DESK),
     "station-advance":(program.advance,DESK),
     "station-status":(program.status,ALL),
     "presenter-free":(program.free_intervals,DESK),
-    "pack-issue":(variants.issue,DESK),
+    "pack-issue":(props.issue_one,DESK),
     "pack-inspect":(variants.inspect,ALL),
     "pack-collect":(variants.collect,DESK),
     "exposure":(events.expose,DESK),
@@ -35,4 +39,4 @@ OPERATIONS={
 
 NO_REPLAY={"pack-inspect","station-status","source-ledger","pack-timeline","exposure-status",
            "station-receipts","sample-summary","sample-page","sample-compare",
-           "source-coverage","presenter-free","station-audit","sample-holdout"}
+           "source-coverage","presenter-free","station-audit","sample-holdout","prop-stock"}

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from domain import events, manuals, program, samples, variants
+from domain import events, manuals, program, props, samples, variants
 from runtime.errors import BusinessError
 
 HERE=Path(__file__).resolve().parents[1]/"fixtures"
@@ -42,9 +42,18 @@ def seed(conn):
     for row in events_db["stations"]:
         if not conn.execute("SELECT 1 FROM stations WHERE station=?",(row["station"],)).fetchone():
             program.book(conn,row,"operator")
+    props_db=read("props")
+    for row in props_db["props"]:
+        if not conn.execute("SELECT 1 FROM props WHERE code=?",(row["code"],)).fetchone():
+            props.register(conn,row,"admin")
+    for row in props_db["attachments"]:
+        if not conn.execute("SELECT 1 FROM fragment_props WHERE excerpt=? AND prop=?",
+                            (row["excerpt"],row["prop"])).fetchone():
+            props.attach(conn,row,"operator")
     if not conn.execute("SELECT 1 FROM packs WHERE code='PACK-PAST'").fetchone():
         field_test(conn)
-    return {"sources":len(books),"components":len(parts),"stations":len(events_db["stations"])}
+    return {"sources":len(books),"components":len(parts),"stations":len(events_db["stations"]),
+            "props":len(props_db["props"])}
 
 
 def demo(conn):

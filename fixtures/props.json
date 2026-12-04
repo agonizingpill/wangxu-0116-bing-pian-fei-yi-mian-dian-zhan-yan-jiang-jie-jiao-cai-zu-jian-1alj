@@ -1,0 +1,12 @@
+{
+  "props":[
+    {"code":"PROP-ROLL","caption":"Shared wooden rolling pin","quantity":2},
+    {"code":"PROP-JIG","caption":"Shared folding tray jig","quantity":2}
+  ],
+  "attachments":[
+    {"excerpt":"PART-TABLE","prop":"PROP-ROLL"},
+    {"excerpt":"PART-RESET","prop":"PROP-ROLL"},
+    {"excerpt":"PART-JIG","prop":"PROP-JIG"},
+    {"excerpt":"PART-PLEAT","prop":"PROP-JIG"}
+  ]
+}
