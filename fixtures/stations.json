@@ -1,0 +1,10 @@
+{
+  "presenters":[
+    {"credential":"BADGE-DEMO","craft":"CRAFT-PLEAT","max_level":2,"valid_until":"2027-03-01"},
+    {"credential":"BADGE-NEW","craft":"CRAFT-PLEAT","max_level":1,"valid_until":"2027-02-01"}
+  ],
+  "stations":[
+    {"station":"STATION-PAST","credential":"BADGE-DEMO","craft":"CRAFT-PLEAT","audience_level":1,"mins":14,"starts":"2026-12-09T09:00:00Z","ends":"2026-12-09T09:20:00Z"},
+    {"station":"STATION-OPEN","credential":"BADGE-DEMO","craft":"CRAFT-PLEAT","audience_level":1,"mins":12,"starts":"2026-12-12T09:00:00Z","ends":"2026-12-12T09:20:00Z"}
+  ]
+}

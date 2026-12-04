@@ -1,0 +1,8 @@
+[
+  {"code":"PART-TABLE","booklet":"BOOK-CORE","kind":"setup","caption":"Dust the bench before placing a dough round","minutes":3,"level":1,"page":2},
+  {"code":"PART-PLEAT","booklet":"BOOK-CORE","kind":"motion","caption":"Demonstrate a seven-fold paper proxy","minutes":5,"level":1,"page":5},
+  {"code":"PART-RESET","booklet":"BOOK-CORE","kind":"cleanup","caption":"Count bench tools and collect unused proxies","minutes":2,"level":1,"page":9},
+  {"code":"PART-JIG","booklet":"BOOK-ALT","kind":"motion","caption":"Locate the folded tray jig from the demo card","minutes":6,"level":1,"page":4},
+  {"code":"PART-ADVANCED","booklet":"BOOK-ALT","kind":"setup","caption":"Describe the double-row sample inspection","minutes":3,"level":3,"page":8},
+  {"code":"PART-OLD","booklet":"BOOK-OLD","kind":"cleanup","caption":"Archive older placards after dismissal","minutes":1,"level":1,"page":12}
+]
